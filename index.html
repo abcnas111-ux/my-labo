@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الدكتورة منار - المادة والطاقة الحرارية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        .custom-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a5b4fc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-purple-800 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20 backdrop-blur-md shadow-inner">
+                    <i class="fa-solid fa-flask-vial text-2xl text-amber-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-white">
+                        تطبيق الدكتورة منار
+                    </h1>
+                    <p class="text-xs text-indigo-200 font-medium">المحاكاة والتجارب التفاعلية - المادة والطاقة الحرارية</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap gap-1 md:gap-2 bg-indigo-950/40 p-1.5 rounded-2xl border border-white/10">
+                <button onclick="switchTab('simulations')" id="tab-simulations" class="tab-btn active px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-atom"></i>
+                    <span>المحاكاة والتجارب</span>
+                </button>
+                <button onclick="switchTab('games')" id="tab-games" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>الأنشطة والألعاب</span>
+                </button>
+                <button onclick="switchTab('exam')" id="tab-exam" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                    <span>الاختبار الشامل</span>
+                </button>
+                <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>الملخص التعليمي</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================= SECTION 1: SIMULATIONS & EXPERIMENTS ================= -->
+        <section id="sec-simulations" class="space-y-8">
+
+            <!-- Sub-Header -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">مختبر العلوم الرقمي</span>
+                    <h2 class="text-2xl font-bold text-slate-800 mt-1">تجارب ومحاكاة مفاهيم النظام والحرارة</h2>
+                    <p class="text-slate-500 text-sm mt-1">قم بإجراء التجارب التفاعلية، التحكم بمتغيرات الحرارة، وملاحظة سلوك الجسيمات مباشرة!</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="loadSim(1)" class="sim-selector-btn px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs md:text-sm rounded-xl border border-indigo-200 transition">تجربة 1: أنواع الأنظمة</button>
+                    <button onclick="loadSim(2)" class="sim-selector-btn px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs md:text-sm rounded-xl border border-indigo-200 transition">تجربة 2: حركية الجسيمات</button>
+                    <button onclick="loadSim(3)" class="sim-selector-btn px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs md:text-sm rounded-xl border border-indigo-200 transition">تجربة 3: تجربة الكأسين</button>
+                </div>
+            </div>
+
+            <!-- Experiment 1: Systems Simulation -->
+            <div id="sim-card-1" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-800 to-indigo-900 p-4 text-white flex justify-between items-center">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-beaker text-amber-400"></i>
+                        التجربة الأولى: محاكاة أنواع الأنظمة (مفتوح - مغلق - معزول)
+                    </h3>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">إشراف د. منار</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Canvas Box -->
+                    <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
+                        <canvas id="systemCanvas" class="w-full h-80 rounded-xl bg-slate-950 shadow-inner"></canvas>
+                        
+                        <!-- Overlay Meters -->
+                        <div class="absolute top-6 left-6 bg-slate-900/90 text-white p-3 rounded-2xl border border-slate-700 text-xs space-y-1 shadow-lg backdrop-blur-md">
+                            <div class="flex justify-between gap-4 font-semibold">
+                                <span>درجة الحرارة:</span>
+                                <span id="sysTempDisp" class="text-amber-400 font-mono">25 °C</span>
+                            </div>
+                            <div class="flex justify-between gap-4 font-semibold">
+                                <span>كتلة النظام:</span>
+                                <span id="sysMassDisp" class="text-emerald-400 font-mono">100.0 g</span>
+                            </div>
+                            <div class="flex justify-between gap-4 font-semibold">
+                                <span>تبادل الطاقة:</span>
+                                <span id="sysEnergyExchange" class="text-sky-400">مسموح</span>
+                            </div>
+                            <div class="flex justify-between gap-4 font-semibold">
+                                <span>تبادل المادة:</span>
+                                <span id="sysMatterExchange" class="text-purple-400">مسموح</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls & Stats -->
+                    <div class="space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide">اختر نوع النظام:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setSystemType('open')" id="sysBtn-open" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 bg-indigo-600 text-white border-indigo-600">
+                                    <i class="fa-solid fa-mug-hot text-base"></i>
+                                    نظام مفتوح
+                                </button>
+                                <button onclick="setSystemType('closed')" id="sysBtn-closed" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">
+                                    <i class="fa-solid fa-bottle-water text-base"></i>
+                                    نظام مغلق
+                                </button>
+                                <button onclick="setSystemType('isolated')" id="sysBtn-isolated" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">
+                                    <i class="fa-solid fa-shield-halved text-base"></i>
+                                    نظام معزول
+                                </button>
+                            </div>
+
+                            <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-amber-900 text-xs leading-relaxed" id="systemDescBox">
+                                <strong>النظام المفتوح:</strong> يسمح بتبادل كل من المادة والطاقة (الحرارة) مع الوسط المحيط. (مثل إناء مفتوح ينبعث منه البخار).
+                            </div>
+
+                            <div class="space-y-2 pt-2">
+                                <label class="block text-xs font-bold text-slate-700">ملاقط التسخين والتبريد:</label>
+                                <div class="flex gap-2">
+                                    <button onclick="toggleHeater(true)" id="heatBtn" class="flex-1 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-fire text-amber-200"></i>
+                                        تشغيل الموقد (تسخين)
+                                    </button>
+                                    <button onclick="toggleHeater(false)" class="px-4 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs transition">
+                                        إيقاف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time dynamic explanation -->
+                        <div class="bg-indigo-950 text-indigo-100 p-4 rounded-2xl border border-indigo-800 text-xs space-y-2">
+                            <h4 class="font-bold text-amber-300 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-info"></i>
+                                الملاحظة والاستنتاج العلمي:
+                            </h4>
+                            <p id="sysObservationText">عند تسخين الماء في النظام المفتوح، ترتفع درجة الحرارة ويتصاعد البخار إلى الوسط المحيط فيقل وزن النظام وترتفع طاقته.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiment 2: Particle Kinetics & States of Matter -->
+            <div id="sim-card-2" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-800 to-teal-900 p-4 text-white flex justify-between items-center">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-cubes-stacked text-emerald-300"></i>
+                        التجربة الثانية: حركية الجسيمات وطاقتي الحركة والوضع
+                    </h3>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">د. منار</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Canvas Box -->
+                    <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
+                        <canvas id="particlesCanvas" class="w-full h-80 rounded-xl bg-slate-950 shadow-inner"></canvas>
+                        
+                        <div class="absolute bottom-6 right-6 bg-slate-900/90 text-white p-3 rounded-2xl border border-slate-700 text-xs space-y-1 shadow-lg backdrop-blur-md">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span>
+                                <span>متوسط سرعة الجسيمات: <strong id="partSpeedVal" class="text-cyan-300 font-mono">2.4 m/s</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="space-y-4 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اختر حالة المادة:</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setStateOfMatter('solid')" id="stateBtn-solid" class="py-2 px-3 rounded-xl border text-xs font-bold transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">صلبة (ثلج)</button>
+                                    <button onclick="setStateOfMatter('liquid')" id="stateBtn-liquid" class="py-2 px-3 rounded-xl border text-xs font-bold transition bg-teal-600 text-white border-teal-600">سائلة (ماء)</button>
+                                    <button onclick="setStateOfMatter('gas')" id="stateBtn-gas" class="py-2 px-3 rounded-xl border text-xs font-bold transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">غازية (بخار)</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-xs font-bold text-slate-700">درجة الحرارة:</label>
+                                    <span id="stateTempDisp" class="text-xs font-mono font-bold text-teal-600">50 °C</span>
+                                </div>
+                                <input type="range" id="tempSlider" min="-20" max="150" value="50" oninput="updateParticleTemp(this.value)" class="w-full accent-teal-600 cursor-pointer">
+                            </div>
+
+                            <!-- Energy Meters -->
+                            <div class="space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+                                <div>
+                                    <div class="flex justify-between text-slate-700 font-bold mb-1">
+                                        <span>طاقة الحركة (متوسط حركة الجسيمات):</span>
+                                        <span id="keValText" class="text-teal-700 font-mono">متوسطة</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div id="keBar" class="bg-teal-500 h-full transition-all duration-300" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-slate-700 font-bold mb-1">
+                                        <span>طاقة الوضع (المسافات والترابط):</span>
+                                        <span id="peValText" class="text-indigo-700 font-mono">متوسطة</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div id="peBar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1 border-t border-slate-200">
+                                    <div class="flex justify-between text-slate-900 font-black">
+                                        <span>الطاقة الداخلية الكلية (مجموعهما):</span>
+                                        <span id="ieValText" class="text-purple-700 font-mono">متوسطة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-teal-900 text-teal-100 p-4 rounded-2xl border border-teal-800 text-xs leading-relaxed">
+                            <p id="particleInfoText">
+                                **مفهوم درجة الحرارة:** مقياس لمتوسط طاقة حركة جسيمات النظام، وليس كل الطاقة الداخلية. زيادة الحرارة تؤدي لزيادة سرعة الجسيمات وطاقتها الحركية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiment 3: Two Beakers Comparison -->
+            <div id="sim-card-3" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-700 to-orange-800 p-4 text-white flex justify-between items-center">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-amber-300"></i>
+                        التجربة الثالثة: تجربة الكأسين (تأثير الحجم وعدد الجسيمات)
+                    </h3>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">د. منار</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
+                        <canvas id="beakersCanvas" class="w-full h-80 rounded-xl bg-slate-950 shadow-inner"></canvas>
+                    </div>
+
+                    <div class="space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs space-y-2 text-amber-900">
+                                <h4 class="font-bold text-amber-800 flex items-center gap-1">
+                                    <i class="fa-solid fa-flask"></i>
+                                    توضيح التجربة:
+                                </h4>
+                                <p>إناءين (1) و (2) يحويان حجمين مختلفين من الماء ولهما <strong>نفس درجة الحرارة (60 °C)</strong>.</p>
+                            </div>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+                                    <span>الإناء (1) [كبير]:</span>
+                                    <span class="font-bold text-indigo-600">طاقة داخلية أكبر (عدد جسيمات أكثر)</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+                                    <span>الإناء (2) [صغير]:</span>
+                                    <span class="font-bold text-slate-600">طاقة داخلية أقل</span>
+                                </div>
+                                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex justify-between items-center text-emerald-900 font-bold">
+                                    <span>متوسط طاقة حركة الجسيمات:</span>
+                                    <span>متساوي في الإناءين!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800 text-slate-200 p-4 rounded-2xl text-xs space-y-1">
+                            <strong class="text-amber-400 block mb-1">الاستنتاج الدقيق للدكتورة منار:</strong>
+                            <p>يتشابه الإناءان في <strong>درجة الحرارة</strong> و<strong>متوسط طاقة حركة الجسيمات</strong>، بينما يختلفان في <strong>الطاقة الداخلية الكلية</strong> و<strong>عدد الجسيمات</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECTION 2: INTERACTIVE GAMES ================= -->
+        <section id="sec-games" class="space-y-8 hidden">
+
+            <!-- Title -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex items-center justify-between">
+                <div>
+                    <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">الألعاب والأنشطة التفاعلية</span>
+                    <h2 class="text-2xl font-bold text-slate-800 mt-1">اختبر مهاراتك بطريقة ممتعة!</h2>
+                    <p class="text-slate-500 text-sm mt-1">ألعاب فرز وتصنيف وتوصيل لترسيخ المفاهيم العلمية بطريقة مبسطة.</p>
+                </div>
+                <div class="text-4xl text-purple-500 font-black">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+            </div>
+
+            <!-- Game 1: Classification Sorter -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-indigo-600"></i>
+                            اللعبة الأولى: صنف الأنظمة الحرارية (Sorter Game)
+                        </h3>
+                        <p class="text-xs text-slate-500">اضغط على النظام ثم اختر الحاوية الصحيحة لنقله إليها!</p>
+                    </div>
+                    <div class="bg-indigo-50 px-4 py-2 rounded-2xl border border-indigo-200 flex items-center gap-3">
+                        <span class="text-xs text-indigo-700 font-bold">النقاط:</span>
+                        <span id="sortScore" class="text-xl font-black text-indigo-800">0</span>
+                    </div>
+                </div>
+
+                <!-- Cards Pool -->
+                <div id="sortItemsPool" class="flex flex-wrap gap-3 justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200 min-h-[100px]">
+                    <!-- Generated JS Cards -->
+                </div>
+
+                <!-- Targets Buckets -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div onclick="dropToBucket('open')" class="bg-indigo-50/70 hover:bg-indigo-100 border-2 border-dashed border-indigo-300 rounded-2xl p-4 text-center cursor-pointer transition min-h-[160px] flex flex-col justify-between">
+                        <div>
+                            <i class="fa-solid fa-mug-hot text-2xl text-indigo-600 mb-1"></i>
+                            <h4 class="font-bold text-indigo-900 text-sm">نظام مفتوح</h4>
+                            <p class="text-[11px] text-indigo-600">تبادل مادة وطاقة</p>
+                        </div>
+                        <div id="bucket-open" class="flex flex-wrap gap-1 justify-center mt-2"></div>
+                    </div>
+
+                    <div onclick="dropToBucket('closed')" class="bg-teal-50/70 hover:bg-teal-100 border-2 border-dashed border-teal-300 rounded-2xl p-4 text-center cursor-pointer transition min-h-[160px] flex flex-col justify-between">
+                        <div>
+                            <i class="fa-solid fa-bottle-water text-2xl text-teal-600 mb-1"></i>
+                            <h4 class="font-bold text-teal-900 text-sm">نظام مغلق</h4>
+                            <p class="text-[11px] text-teal-600">تبادل طاقة فقط</p>
+                        </div>
+                        <div id="bucket-closed" class="flex flex-wrap gap-1 justify-center mt-2"></div>
+                    </div>
+
+                    <div onclick="dropToBucket('isolated')" class="bg-amber-50/70 hover:bg-amber-100 border-2 border-dashed border-amber-300 rounded-2xl p-4 text-center cursor-pointer transition min-h-[160px] flex flex-col justify-between">
+                        <div>
+                            <i class="fa-solid fa-shield-halved text-2xl text-amber-600 mb-1"></i>
+                            <h4 class="font-bold text-amber-900 text-sm">نظام معزول</h4>
+                            <p class="text-[11px] text-amber-600">لا تبادل للمادة ولا الطاقة</p>
+                        </div>
+                        <div id="bucket-isolated" class="flex flex-wrap gap-1 justify-center mt-2"></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <div id="sortFeedback" class="text-xs font-bold"></div>
+                    <button onclick="resetSortGame()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs transition">إعادة اللعبة <i class="fa-solid fa-rotate-right ml-1"></i></button>
+                </div>
+            </div>
+
+            <!-- Game 2: Matching Game -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-link text-purple-600"></i>
+                            اللعبة الثانية: لعبة التوصيل الربطي (Matching Game)
+                        </h3>
+                        <p class="text-xs text-slate-500">انقر على المفصلة بالعمود الأول ثم انقر على تعريفها في العمود الثاني!</p>
+                    </div>
+                    <button onclick="resetMatchGame()" class="px-4 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold rounded-xl text-xs border border-purple-200 transition">إعادة ضبط <i class="fa-solid fa-arrows-rotate"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Column A -->
+                    <div class="space-y-3" id="matchColA">
+                        <!-- Dynamic items -->
+                    </div>
+
+                    <!-- Column B -->
+                    <div class="space-y-3" id="matchColB">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+
+                <div id="matchFeedback" class="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center font-bold text-xs">
+                    اضغط على أي عنصر في اليمين ثم اختر الإجابة المناسبة من اليسار.
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECTION 3: COMPREHENSIVE EXAM ================= -->
+        <section id="sec-exam" class="space-y-8 hidden">
+
+            <!-- Exam Header -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">تقييم شامل</span>
+                    <h2 class="text-2xl font-bold text-slate-800 mt-1">اختبار الدكتورة منار الشامل</h2>
+                    <p class="text-slate-500 text-sm mt-1">يشمل كافة أنواع الأسئلة (صح وخطأ، اختر، أكمل، وصل، وأعلل)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-left">
+                        <span class="text-xs text-slate-400 block">الدرجة الكلية</span>
+                        <span id="finalScoreText" class="text-2xl font-black text-slate-800">0 / 20</span>
+                    </div>
+                    <button onclick="calculateExamScore()" class="px-5 py-3 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-sm rounded-2xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i>
+                        إنهاء وإنشاء التقرير
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Types Navigation -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                <button onclick="showExamPart(1)" id="exPartBtn-1" class="exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-800 text-white">القسم 1: صح وخطأ</button>
+                <button onclick="showExamPart(2)" id="exPartBtn-2" class="exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300">القسم 2: اختر الإجابة</button>
+                <button onclick="showExamPart(3)" id="exPartBtn-3" class="exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300">القسم 3: أكمل العبارات</button>
+                <button onclick="showExamPart(4)" id="exPartBtn-4" class="exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300">القسم 4: أسئلة علل</button>
+            </div>
+
+            <!-- PART 1: TRUE / FALSE -->
+            <div id="exam-part-1" class="space-y-4">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        السؤال الأول: ضع علامة (✓) أو (✗) أمام العبارات التالية:
+                    </h3>
+
+                    <div class="space-y-4 text-xs md:text-sm" id="tfQuestionsContainer">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: MULTIPLE CHOICE -->
+            <div id="exam-part-2" class="space-y-4 hidden">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-indigo-500"></i>
+                        السؤال الثاني: اختر الإجابة الصحيحة من بين القوسين:
+                    </h3>
+
+                    <div class="space-y-6 text-xs md:text-sm" id="mcQuestionsContainer">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 3: FILL IN THE BLANKS -->
+            <div id="exam-part-3" class="space-y-4 hidden">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-amber-500"></i>
+                        السؤال الثالث: أكمل العبارات الآتية بما يناسبها من كلمات:
+                    </h3>
+
+                    <!-- Word Bank -->
+                    <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-amber-900 text-xs font-bold flex flex-wrap gap-2 items-center">
+                        <span class="text-slate-600">بنك الكلمات المتاحة:</span>
+                        <span class="px-2.5 py-1 bg-white rounded-lg border border-amber-300">درجة الحرارة</span>
+                        <span class="px-2.5 py-1 bg-white rounded-lg border border-amber-300">طاقة حركة الجسيمات</span>
+                        <span class="px-2.5 py-1 bg-white rounded-lg border border-amber-300">كمية من الحرارة</span>
+                        <span class="px-2.5 py-1 bg-white rounded-lg border border-amber-300">الطاقة الداخلية</span>
+                        <span class="px-2.5 py-1 bg-white rounded-lg border border-amber-300">سرعة الجسيمات</span>
+                    </div>
+
+                    <div class="space-y-4 text-xs md:text-sm" id="fillQuestionsContainer">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 4: REASONING (علل) -->
+            <div id="exam-part-4" class="space-y-4 hidden">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-purple-500"></i>
+                        السؤال الرابع: علل لما يأتي (أسئلة التفكير والإجابة النموذجية):
+                    </h3>
+
+                    <div class="space-y-4 text-xs md:text-sm" id="reasoningContainer">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal / Result Report -->
+            <div id="resultModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+                <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-6 shadow-2xl border border-slate-100 text-center animate-bounce-in">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-amber-400 to-amber-200 rounded-full flex items-center justify-center mx-auto text-3xl text-amber-800 shadow-md">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-black text-slate-800">نتيجة الاختبار الشامل</h3>
+                        <p class="text-xs text-slate-500 mt-1">تطبيق الدكتورة منار للعلوم والتكنولوجيا</p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                        <div class="text-xs text-slate-500 font-bold">الدرجة المستحقة</div>
+                        <div id="modalScoreVal" class="text-4xl font-black text-indigo-600">18 / 20</div>
+                        <div id="modalAppreciation" class="text-sm font-bold text-emerald-600">ممتاز جداً! أداء رائع ومبهر.</div>
+                    </div>
+
+                    <button onclick="closeResultModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl transition text-sm">
+                        مراجعة وإغلاق
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECTION 4: EDUCATIONAL SUMMARY ================= -->
+        <section id="sec-summary" class="space-y-8 hidden">
+
+            <!-- Card Header -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">مرجع الطالب الشامل</span>
+                <h2 class="text-2xl font-bold text-slate-800 mt-1">ملخص درس الحرارة ودرجة الحرارة والطاقة الداخلية</h2>
+                <p class="text-slate-500 text-sm mt-1">إعداد وتجميع: د. منار - بأسلوب مبسط وشامل لجميع أجزاء المقرر.</p>
+            </div>
+
+            <!-- Concept Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 font-bold">
+                        <i class="fa-solid fa-arrows-spin text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-base">1. مفهوم النظام والوسط المحيط</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                        <li><strong>النظام:</strong> أي جزء من الكون يكون موضعاً للدراسة وتحدث فيه تغيرات المادة والطاقة.</li>
+                        <li><strong>الوسط المحيط:</strong> الحيز المحيط بالنظام والذي يمكن أن يتبادل معه الطاقة أو المادة أو كلاهما.</li>
+                        <li><strong>حدود النظام:</strong> الحد الفاصل الذي يفصل بين النظام والوسط المحيط.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-600 font-bold">
+                        <i class="fa-solid fa-shapes text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-base">2. أنواع الأنظمة</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• <strong>نظام مفتوح:</strong> يسمح بتبادل المادة والطاقة مع الوسط المحيط (مثل إناء يغلي).</li>
+                        <li>• <strong>نظام مغلق:</strong> يسمح بتبادل الطاقة فقط دون المادة (مثل عبوة غازية مثلجة أو الترمومتر الطبي).</li>
+                        <li>• <strong>نظام معزول:</strong> لا يسمح بتبادل المادة ولا الطاقة (مثل الترمس / حافظ الحرارة).</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 font-bold">
+                        <i class="fa-solid fa-temperature-three-quarters text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-base">3. الحرارة والطاقة الداخلية</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• <strong>الطاقة الداخلية:</strong> مجموع طاقتي الوضع والحركة لجميع جسيمات النظام.</li>
+                        <li>• <strong>درجة الحرارة:</strong> مقياس لمتوسط طاقة حركة جسيمات النظام لتحديد درجة سخونته أو برودته.</li>
+                        <li>• <strong>طاقة الوضع:</strong> شبه منعدمة في الغازات بسبب ضعف قوى الترابط وبينية واسعة، وأكبر ما يمكن في الصلب.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-table text-indigo-600"></i>
+                    جدول مقارنة شامل بين أنواع الأنظمة (مقتبس من كتاب الشرح)
+                </h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-right text-slate-700 border-collapse">
+                        <thead>
+                            <tr class="bg-indigo-50 text-indigo-900 border-b border-indigo-100 font-bold">
+                                <th class="p-3">وجه المقارنة</th>
+                                <th class="p-3">النظام المفتوح</th>
+                                <th class="p-3">النظام المغلق</th>
+                                <th class="p-3">النظام المعزول</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-3 font-bold bg-slate-50">تبادل الطاقة (الحرارة)</td>
+                                <td class="p-3 text-emerald-600 font-bold">يحدث ✓</td>
+                                <td class="p-3 text-emerald-600 font-bold">يحدث ✓</td>
+                                <td class="p-3 text-rose-600 font-bold">لا يحدث ✗</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold bg-slate-50">تبادل المادة (الكتلة)</td>
+                                <td class="p-3 text-emerald-600 font-bold">يحدث ✓</td>
+                                <td class="p-3 text-rose-600 font-bold">لا يحدث ✗</td>
+                                <td class="p-3 text-rose-600 font-bold">لا يحدث ✗</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold bg-slate-50">مثال توضيحي</td>
+                                <td class="p-3">إناء مفتوح به ماء يغلي</td>
+                                <td class="p-3">عبوة مشروب غازي مثلجة / الترمومتر الطبي</td>
+                                <td class="p-3">حافظ الحرارة (الترمس)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold bg-slate-50">تغير كتلة النظام مع الوقت</td>
+                                <td class="p-3">تقل الكتلة بتصاعد البخار</td>
+                                <td class="p-3 font-bold text-slate-800">تظل الكتلة ثابتة</td>
+                                <td class="p-3 font-bold text-slate-800">تظل الكتلة ثابتة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-right">
+            <div>
+                <p class="font-bold text-slate-200">تطبيق الدكتورة منار - المحاكاة العلمية والأنشطة التفاعلية</p>
+                <p class="text-slate-500 mt-1">مصمم بعناية لتغطية درس (المادة والطاقة - درجة الحرارة والطاقة الداخلية) للصف الأول الإعدادي / الثانوي.</p>
+            </div>
+            <div class="flex gap-4 text-slate-300">
+                <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="fa-solid fa-flask text-amber-400 ml-1"></i> علوم وتكنولوجيا</span>
+                <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="fa-solid fa-heart text-rose-400 ml-1"></i> بإشراف د. منار</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 'simulations';
+        let currentSimIndex = 1;
+
+        // Simulation 1 State
+        let sysType = 'open'; // 'open', 'closed', 'isolated'
+        let sysTemp = 25;
+        let sysMass = 100.0;
+        let isHeating = false;
+        let sysAnimId = null;
+
+        // Simulation 2 State
+        let stateOfMatter = 'liquid'; // 'solid', 'liquid', 'gas'
+        let particleTemp = 50;
+        let particles = [];
+        let particlesAnimId = null;
+
+        // Simulation 3 State
+        let beakerAnimId = null;
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+
+            if (tabId === 'simulations') {
+                loadSim(currentSimIndex);
+            }
+        }
+
+        function loadSim(index) {
+            currentSimIndex = index;
+            document.getElementById('sim-card-1').classList.add('hidden');
+            document.getElementById('sim-card-2').classList.add('hidden');
+            document.getElementById('sim-card-3').classList.add('hidden');
+
+            document.getElementById(`sim-card-${index}`).classList.remove('hidden');
+
+            // Stop running animation loops
+            if (sysAnimId) cancelAnimationFrame(sysAnimId);
+            if (particlesAnimId) cancelAnimationFrame(particlesAnimId);
+            if (beakerAnimId) cancelAnimationFrame(beakerAnimId);
+
+            if (index === 1) initSystemSim();
+            if (index === 2) initParticlesSim();
+            if (index === 3) initBeakersSim();
+        }
+
+        function setSystemType(type) {
+            sysType = type;
+            const desc = document.getElementById('systemDescBox');
+            const obs = document.getElementById('sysObservationText');
+
+            // Reset buttons
+            ['open', 'closed', 'isolated'].forEach(t => {
+                const btn = document.getElementById(`sysBtn-${t}`);
+                if (t === type) {
+                    btn.className = "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 bg-indigo-600 text-white border-indigo-600";
+                } else {
+                    btn.className = "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+                }
+            });
+
+            if (type === 'open') {
+                document.getElementById('sysEnergyExchange').innerText = "مسموح";
+                document.getElementById('sysMatterExchange').innerText = "مسموح";
+                desc.innerHTML = "<strong>النظام المفتوح:</strong> يسمح بتبادل كل من المادة والطاقة (الحرارة) مع الوسط المحيط. (مثل إناء مفتوح يغلي).";
+                obs.innerText = "عند تسخين النظام المفتوح ترتفع حرارته ويتصاعد منه البخار، فتقل الكتل وتتبادل الحرارة مع الهواء المحيط.";
+            } else if (type === 'closed') {
+                document.getElementById('sysEnergyExchange').innerText = "مسموح";
+                document.getElementById('sysMatterExchange').innerText = "غير مسموح";
+                desc.innerHTML = "<strong>النظام المغلق:</strong> يسمح بتبادل الطاقة (الحرارة) فقط دون المادة مع الوسط المحيط. (مثل عبوة غازية مثلجة / الترمومتر الطبي).";
+                obs.innerText = "في النظام المغلق، تتغير درجة الحرارة ولكن تظل كتلة النظام ثابتة لا تتغير لعدم خروج أية مادة.";
+            } else if (type === 'isolated') {
+                document.getElementById('sysEnergyExchange').innerText = "غير مسموح";
+                document.getElementById('sysMatterExchange').innerText = "غير مسموح";
+                desc.innerHTML = "<strong>النظام المعزول:</strong> لا يسمح بتبادل المادة ولا الطاقة مع الوسط المحيط. (مثل الترمس / حافظ الحرارة).";
+                obs.innerText = "في النظام المعزول (الترمس)، تظل الحرارة والكتلة ثابتتين تماماً دون تأثر بالوسط المحيط.";
+            }
+        }
+
+        function toggleHeater(turnOn) {
+            isHeating = turnOn;
+            const btn = document.getElementById('heatBtn');
+            if (isHeating) {
+                btn.className = "flex-1 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2 animate-pulse";
+                btn.innerHTML = '<i class="fa-solid fa-fire text-amber-200"></i> التسخين يعمل حالياً...';
+            } else {
+                btn.className = "flex-1 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2";
+                btn.innerHTML = '<i class="fa-solid fa-fire text-amber-200"></i> تشغيل الموقد (تسخين)';
+            }
+        }
+
+        let sysSteamParticles = [];
+
+        function initSystemSim() {
+            const canvas = document.getElementById('systemCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 320;
+
+            sysSteamParticles = [];
+            for(let i=0; i<30; i++) {
+                sysSteamParticles.push({
+                    x: canvas.width/2 + (Math.random()*60 - 30),
+                    y: canvas.height/2 + (Math.random()*20 - 10),
+                    r: Math.random()*4 + 2,
+                    speedY: Math.random()*1.5 + 0.5,
+                    opacity: Math.random()
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Calculate Heating effects
+                if (isHeating && sysType !== 'isolated') {
+                    if (sysTemp < 100) sysTemp += 0.15;
+                    if (sysType === 'open' && sysTemp > 60 && sysMass > 10) {
+                        sysMass -= 0.05;
+                    }
+                } else if (!isHeating && sysType !== 'isolated') {
+                    if (sysTemp > 25) sysTemp -= 0.05;
+                }
+
+                document.getElementById('sysTempDisp').innerText = `${sysTemp.toFixed(1)} °C`;
+                document.getElementById('sysMassDisp').innerText = `${sysMass.toFixed(1)} g`;
+
+                const centerX = canvas.width / 2;
+                const bottomY = canvas.height - 40;
+
+                // Fire effect if heating
+                if (isHeating) {
+                    ctx.fillStyle = `rgba(245, 158, 11, ${0.7 + Math.random()*0.3})`;
+                    ctx.beginPath();
+                    ctx.arc(centerX, bottomY + 15, 30 + Math.random()*5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = `rgba(239, 68, 68, ${0.8 + Math.random()*0.2})`;
+                    ctx.beginPath();
+                    ctx.arc(centerX, bottomY + 15, 18 + Math.random()*4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Insulated thermos outer shell if Isolated
+                if (sysType === 'isolated') {
+                    ctx.fillStyle = '#334155';
+                    ctx.fillRect(centerX - 60, bottomY - 180, 120, 180);
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillRect(centerX - 50, bottomY - 175, 100, 170);
+                }
+
+                // Flask / Beaker Body
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = sysType === 'isolated' ? '#cbd5e1' : '#94a3b8';
+                ctx.beginPath();
+                ctx.moveTo(centerX - 40, bottomY - 140);
+                ctx.lineTo(centerX - 40, bottomY - 80);
+                ctx.lineTo(centerX - 55, bottomY - 10);
+                ctx.lineTo(centerX + 55, bottomY - 10);
+                ctx.lineTo(centerX + 40, bottomY - 80);
+                ctx.lineTo(centerX + 40, bottomY - 140);
+                
+                if (sysType !== 'open') {
+                    // Lid for closed/isolated
+                    ctx.closePath();
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillRect(centerX - 42, bottomY - 150, 84, 12);
+                }
+                ctx.stroke();
+
+                // Liquid Content
+                const liquidHeight = (sysMass / 100) * 70;
+                ctx.fillStyle = `rgba(56, 189, 248, ${0.6 + (sysTemp/100)*0.4})`;
+                ctx.beginPath();
+                ctx.moveTo(centerX - 50, bottomY - 12);
+                ctx.lineTo(centerX + 50, bottomY - 12);
+                ctx.lineTo(centerX + 45, bottomY - 12 - liquidHeight);
+                ctx.lineTo(centerX - 45, bottomY - 12 - liquidHeight);
+                ctx.closePath();
+                ctx.fill();
+
+                // Steam animation for Open system when heating or hot
+                if (sysType === 'open' && sysTemp > 40) {
+                    ctx.fillStyle = 'rgba(241, 245, 249, 0.5)';
+                    sysSteamParticles.forEach(p => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                        ctx.fill();
+
+                        p.y -= p.speedY * (sysTemp/30);
+                        if (p.y < bottomY - 220) {
+                            p.y = bottomY - 90;
+                            p.x = centerX + (Math.random()*50 - 25);
+                        }
+                    });
+                }
+
+                sysAnimId = requestAnimationFrame(draw);
+            }
+
+            draw();
+        }
+
+        function setStateOfMatter(state) {
+            stateOfMatter = state;
+            ['solid', 'liquid', 'gas'].forEach(s => {
+                const btn = document.getElementById(`stateBtn-${s}`);
+                if (s === state) {
+                    btn.className = "py-2 px-3 rounded-xl border text-xs font-bold transition bg-teal-600 text-white border-teal-600";
+                } else {
+                    btn.className = "py-2 px-3 rounded-xl border text-xs font-bold transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+                }
+            });
+
+            const slider = document.getElementById('tempSlider');
+            if (state === 'solid') {
+                particleTemp = -10;
+            } else if (state === 'liquid') {
+                particleTemp = 50;
+            } else if (state === 'gas') {
+                particleTemp = 120;
+            }
+            slider.value = particleTemp;
+            updateParticleTemp(particleTemp);
+        }
+
+        function updateParticleTemp(val) {
+            particleTemp = parseFloat(val);
+            document.getElementById('stateTempDisp').innerText = `${particleTemp} °C`;
+            updateMeters();
+        }
+
+        function updateMeters() {
+            // Speed / KE correlates with Temp
+            const kePercent = Math.min(100, Math.max(10, ((particleTemp + 20) / 170) * 100));
+            document.getElementById('keBar').style.width = `${kePercent}%`;
+
+            let pePercent = 50;
+            if (stateOfMatter === 'solid') pePercent = 90;
+            if (stateOfMatter === 'liquid') pePercent = 50;
+            if (stateOfMatter === 'gas') pePercent = 10; // شبه منعدمة
+
+            document.getElementById('peBar').style.width = `${pePercent}%`;
+
+            const iePercent = (kePercent + pePercent) / 2;
+
+            document.getElementById('keValText').innerText = kePercent > 70 ? "عالية جداً" : kePercent > 40 ? "متوسطة" : "منخفضة";
+            document.getElementById('peValText').innerText = stateOfMatter === 'gas' ? "شبه منعدمة (ترابط ضعيف)" : stateOfMatter === 'solid' ? "أكبر ما يمكن" : "متوسطة";
+            document.getElementById('ieValText').innerText = `${Math.round(iePercent)} %`;
+
+            document.getElementById('partSpeedVal').innerText = `${(0.5 + (kePercent/100)*4).toFixed(1)} m/s`;
+
+            const info = document.getElementById('particleInfoText');
+            if (stateOfMatter === 'solid') {
+                info.innerHTML = "<strong>في الحالة الصلبة:</strong> تكون طاقة الوضع أكبر ما يمكن بسبب قوة الترابط الشديدة وضيق المسافات البينية، بينما طاقة الحركة تكون أقل ما يمكن (اهتزازية في مواضعها).";
+            } else if (stateOfMatter === 'liquid') {
+                info.innerHTML = "<strong>في الحالة السائلة:</strong> تكون قوى الترابط والمسافات البينية متوسطة، وتتحرك الجسيمات بحرية أكثر نسبياً مقارنة بالحالة الصلبة.";
+            } else {
+                info.innerHTML = "<strong>في الحالة الغازية:</strong> تكون طاقة الوضع شبه منعدمة بسبب ضعف قوى الترابط الكبيرة جداً بين الجسيمات، وتكون طاقة الحركة والسرعة أكبر ما يمكن.";
+            }
+        }
+
+        function initParticlesSim() {
+            const canvas = document.getElementById('particlesCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 320;
+
+            particles = [];
+            const count = 40;
+            for(let i=0; i<count; i++) {
+                particles.push({
+                    x: Math.random() * (canvas.width - 60) + 30,
+                    y: Math.random() * (canvas.height - 60) + 30,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    originX: 0,
+                    originY: 0
+                });
+            }
+
+            // Solid grid assignment
+            let cols = 8;
+            let rows = 5;
+            let spacing = 30;
+            let startX = canvas.width/2 - (cols*spacing)/2;
+            let startY = canvas.height/2 - (rows*spacing)/2;
+
+            particles.forEach((p, idx) => {
+                let r = Math.floor(idx / cols);
+                let c = idx % cols;
+                p.originX = startX + c * spacing;
+                p.originY = startY + r * spacing;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const speedMult = 0.2 + ((particleTemp + 20) / 170) * 3;
+
+                particles.forEach((p, idx) => {
+                    ctx.fillStyle = '#22d3ee';
+                    ctx.beginPath();
+
+                    if (stateOfMatter === 'solid') {
+                        // Vibration around fixed position
+                        let vib = (particleTemp + 30) * 0.05;
+                        let curX = p.originX + (Math.random() - 0.5) * vib;
+                        let curY = p.originY + (Math.random() - 0.5) * vib;
+                        ctx.arc(curX, curY, 8, 0, Math.PI*2);
+
+                        // Draw lattice lines
+                        if (idx % cols < cols - 1) {
+                            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(curX, curY);
+                            ctx.lineTo(curX + spacing, curY);
+                            ctx.stroke();
+                        }
+                    } else if (stateOfMatter === 'liquid') {
+                        // Move within bottom half
+                        p.x += p.vx * speedMult;
+                        p.y += p.vy * speedMult;
+
+                        if (p.x < 40 || p.x > canvas.width - 40) p.vx *= -1;
+                        if (p.y < canvas.height/2 || p.y > canvas.height - 30) p.vy *= -1;
+
+                        ctx.arc(p.x, p.y, 8, 0, Math.PI*2);
+                    } else {
+                        // Gas - free fast movement everywhere
+                        p.x += p.vx * speedMult * 2;
+                        p.y += p.vy * speedMult * 2;
+
+                        if (p.x < 20 || p.x > canvas.width - 20) p.vx *= -1;
+                        if (p.y < 20 || p.y > canvas.height - 20) p.vy *= -1;
+
+                        ctx.arc(p.x, p.y, 8, 0, Math.PI*2);
+                    }
+
+                    ctx.fill();
+                });
+
+                particlesAnimId = requestAnimationFrame(animate);
+            }
+
+            updateMeters();
+            animate();
+        }
+
+        function initBeakersSim() {
+            const canvas = document.getElementById('beakersCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 320;
+
+            let b1Particles = [];
+            let b2Particles = [];
+
+            const b1CenterX = canvas.width * 0.3;
+            const b2CenterX = canvas.width * 0.7;
+
+            // Beaker 1: 50 particles (large volume)
+            for(let i=0; i<45; i++) {
+                b1Particles.push({
+                    x: b1CenterX + (Math.random()*70 - 35),
+                    y: 220 + (Math.random()*50 - 25),
+                    vx: (Math.random()-0.5)*2,
+                    vy: (Math.random()-0.5)*2
+                });
+            }
+
+            // Beaker 2: 15 particles (small volume)
+            for(let i=0; i<15; i++) {
+                b2Particles.push({
+                    x: b2CenterX + (Math.random()*40 - 20),
+                    y: 230 + (Math.random()*30 - 15),
+                    vx: (Math.random()-0.5)*2,
+                    vy: (Math.random()-0.5)*2
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Beaker 1 (Large)
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.strokeRect(b1CenterX - 50, 140, 100, 130);
+
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.4)';
+                ctx.fillRect(b1CenterX - 48, 160, 96, 108);
+
+                // Draw Beaker 2 (Small)
+                ctx.strokeRect(b2CenterX - 35, 180, 70, 90);
+                ctx.fillRect(b2CenterX - 33, 200, 66, 68);
+
+                // Labels & Temperature Displays
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 13px Cairo';
+                ctx.textAlign = 'center';
+
+                ctx.fillText('الإناء (1) - حجم أكبر', b1CenterX, 120);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillText('60 °C', b1CenterX, 136);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText('الإناء (2) - حجم أصغر', b2CenterX, 160);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillText('60 °C', b2CenterX, 176);
+
+                // Draw particles (same average speed for both = same temp)
+                ctx.fillStyle = '#f87171';
+                b1Particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+                    ctx.fill();
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < b1CenterX - 42 || p.x > b1CenterX + 42) p.vx *= -1;
+                    if (p.y < 165 || p.y > 262) p.vy *= -1;
+                });
+
+                b2Particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+                    ctx.fill();
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < b2CenterX - 28 || p.x > b2CenterX + 28) p.vx *= -1;
+                    if (p.y < 205 || p.y > 262) p.vy *= -1;
+                });
+
+                beakerAnimId = requestAnimationFrame(draw);
+            }
+
+            draw();
+        }
+
+        const sortData = [
+            { id: 1, name: 'طنجرة بها ماء يغلي', type: 'open' },
+            { id: 2, name: 'عبوة مشروب غازي في ثلج', type: 'closed' },
+            { id: 3, name: 'حافظ حرارة (ترمس شاي)', type: 'isolated' },
+            { id: 4, name: 'الترمومتر الطبي', type: 'closed' },
+            { id: 5, name: 'كأس ماء مفتوح للجو', type: 'open' },
+            { id: 6, name: 'جسم الإنسان', type: 'open' }
+        ];
+
+        let selectedSortCard = null;
+        let sortScore = 0;
+
+        function renderSortGame() {
+            const pool = document.getElementById('sortItemsPool');
+            pool.innerHTML = '';
+            document.getElementById('bucket-open').innerHTML = '';
+            document.getElementById('bucket-closed').innerHTML = '';
+            document.getElementById('bucket-isolated').innerHTML = '';
+
+            sortData.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `sort-card-${item.id}`;
+                card.className = "px-3 py-2 bg-white border border-slate-300 rounded-xl shadow-sm text-xs font-bold text-slate-800 cursor-pointer hover:border-indigo-500 hover:shadow transition flex items-center gap-2";
+                card.innerHTML = `<i class="fa-solid fa-box-archive text-indigo-500"></i> ${item.name}`;
+                card.onclick = () => selectSortCard(item);
+                pool.appendChild(card);
+            });
+        }
+
+        function selectSortCard(item) {
+            selectedSortCard = item;
+            document.querySelectorAll('#sortItemsPool > div').forEach(c => c.classList.remove('ring-2', 'ring-indigo-600', 'bg-indigo-50'));
+            const el = document.getElementById(`sort-card-${item.id}`);
+            if (el) el.classList.add('ring-2', 'ring-indigo-600', 'bg-indigo-50');
+            document.getElementById('sortFeedback').innerText = `تم تحديد: (${item.name}). الآن انقر على الحاوية المناسبة!`;
+            document.getElementById('sortFeedback').className = "text-xs font-bold text-indigo-600";
+        }
+
+        function dropToBucket(targetType) {
+            if (!selectedSortCard) {
+                document.getElementById('sortFeedback').innerText = "يرجى تحديد نظام أولاً من الأعلى!";
+                document.getElementById('sortFeedback').className = "text-xs font-bold text-rose-500";
+                return;
+            }
+
+            if (selectedSortCard.type === targetType) {
+                sortScore += 5;
+                document.getElementById('sortScore').innerText = sortScore;
+                document.getElementById('sortFeedback').innerText = `إجابة صحيحة! أحسنت صنعاً ✓`;
+                document.getElementById('sortFeedback').className = "text-xs font-bold text-emerald-600";
+
+                const badge = document.createElement('span');
+                badge.className = "px-2 py-1 bg-white border rounded-lg text-[10px] font-bold shadow-sm";
+                badge.innerText = selectedSortCard.name;
+                document.getElementById(`bucket-${targetType}`).appendChild(badge);
+
+                const cardEl = document.getElementById(`sort-card-${selectedSortCard.id}`);
+                if (cardEl) cardEl.remove();
+                selectedSortCard = null;
+            } else {
+                document.getElementById('sortFeedback').innerText = `إجابة خاطئة! فكر مجدداً في نوع التبادل الذي يحدث في هذا النظام.`;
+                document.getElementById('sortFeedback').className = "text-xs font-bold text-rose-600";
+            }
+        }
+
+        function resetSortGame() {
+            sortScore = 0;
+            selectedSortCard = null;
+            document.getElementById('sortScore').innerText = '0';
+            document.getElementById('sortFeedback').innerText = '';
+            renderSortGame();
+        }
+
+        const matchPairs = [
+            { id: 1, term: 'درجة الحرارة', def: 'مقياس لمتوسط طاقة حركة جسيمات النظام' },
+            { id: 2, term: 'الطاقة الداخلية', def: 'مجموع طاقتي الوضع والحركة لجميع الجسيمات' },
+            { id: 3, term: 'النظام المغلق', def: 'يسمح بتبادل الطاقة فقط دون المادة' },
+            { id: 4, term: 'النظام المعزول', def: 'لا يسمح بتبادل الطاقة ولا المادة مع المحيط' },
+            { id: 5, term: 'طاقة الوضع في الغازات', def: 'شبه منعدمة لضعف قوى الترابط والمسافات الكبيرة' }
+        ];
+
+        let selectedMatchA = null;
+
+        function renderMatchGame() {
+            const colA = document.getElementById('matchColA');
+            const colB = document.getElementById('matchColB');
+            colA.innerHTML = '';
+            colB.innerHTML = '';
+
+            // Shuffle terms and defs
+            const shuffledDefs = [...matchPairs].sort(() => Math.random() - 0.5);
+
+            matchPairs.forEach(p => {
+                const btn = document.createElement('div');
+                btn.id = `match-a-${p.id}`;
+                btn.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-xs cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition flex items-center justify-between";
+                btn.innerHTML = `<span>${p.term}</span> <i class="fa-solid fa-circle text-slate-300 text-[10px]"></i>`;
+                btn.onclick = () => selectMatchA(p);
+                colA.appendChild(btn);
+            });
+
+            shuffledDefs.forEach(p => {
+                const btn = document.createElement('div');
+                btn.id = `match-b-${p.id}`;
+                btn.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition flex items-center justify-between";
+                btn.innerHTML = `<span>${p.def}</span> <i class="fa-solid fa-circle text-slate-300 text-[10px]"></i>`;
+                btn.onclick = () => selectMatchB(p);
+                colB.appendChild(btn);
+            });
+        }
+
+        function selectMatchA(item) {
+            selectedMatchA = item;
+            document.querySelectorAll('#matchColA > div').forEach(d => d.classList.remove('border-purple-600', 'bg-purple-100'));
+            document.getElementById(`match-a-${item.id}`).classList.add('border-purple-600', 'bg-purple-100');
+        }
+
+        function selectMatchB(targetItem) {
+            if (!selectedMatchA) return;
+
+            if (selectedMatchA.id === targetItem.id) {
+                document.getElementById(`match-a-${selectedMatchA.id}`).className = "p-3 bg-emerald-100 border border-emerald-400 rounded-xl font-bold text-xs text-emerald-800 flex justify-between items-center opacity-60 pointer-events-none";
+                document.getElementById(`match-b-${targetItem.id}`).className = "p-3 bg-emerald-100 border border-emerald-400 rounded-xl text-xs text-emerald-800 flex justify-between items-center opacity-60 pointer-events-none";
+
+                document.getElementById('matchFeedback').innerText = "توصيل صحيح ممتاز! ✓";
+                document.getElementById('matchFeedback').className = "p-3 bg-emerald-50 rounded-2xl border border-emerald-200 text-center font-bold text-xs text-emerald-700";
+                selectedMatchA = null;
+            } else {
+                document.getElementById('matchFeedback').innerText = "توصيل غير صحيح! حاول مرة أخرى.";
+                document.getElementById('matchFeedback').className = "p-3 bg-rose-50 rounded-2xl border border-rose-200 text-center font-bold text-xs text-rose-700";
+            }
+        }
+
+        function resetMatchGame() {
+            selectedMatchA = null;
+            renderMatchGame();
+            document.getElementById('matchFeedback').innerText = "اضغط على أي عنصر في اليمين ثم اختر الإجابة المناسبة من اليسار.";
+            document.getElementById('matchFeedback').className = "p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center font-bold text-xs";
+        }
+
+        const examTFData = [
+            { id: 1, text: 'يعتبر الترمومتر الطبي مثالاً للنظام المغلق.', ans: true, exp: 'لأنه يسمح بتبادل الحرارة فقط دون المادة.' },
+            { id: 2, text: 'طاقة الوضع لجسيمات المادة في الحالة الغازية تكون أكبر ما يمكن.', ans: false, exp: 'تكون شبه منعدمة لضعف قوى الترابط بين الجسيمات.' },
+            { id: 3, text: 'تعتبر درجة الحرارة مقياساً لمجموع طاقة حركة جسيمات النظام.', ans: false, exp: 'تعتبر مقياساً لـ (متوسط) طاقة الحركة وليس المجموع.' },
+            { id: 4, text: 'في النظام المعزول تظل الطاقة المفقودة مساوية للطاقة المكتسبة.', ans: true, exp: 'لأنه لا يحدث تبادل للمادة أو الطاقة مع الوسط المحيط.' }
+        ];
+
+        const examMCData = [
+            {
+                id: 1,
+                q: 'أي مما يلي ينطبق على النظام الذي يسمح بتبادل المادة والطاقة مع الوسط المحيط؟',
+                options: ['نظام مغلق', 'نظام مفتوح', 'نظام معزول', 'نظام ثابت'],
+                ans: 1
+            },
+            {
+                id: 2,
+                q: 'عند تسخين كمية من الماء، فإن متوسط طاقة حركة الجسيمات ____ وتزداد درجة الحرارة.',
+                options: ['يقل', 'يزداد', 'يظل ثابتاً', 'ينعدم'],
+                ans: 1
+            },
+            {
+                id: 3,
+                q: 'مجموع طاقتي الوضع والحركة لجميع جسيمات المادة يسمى بـ ____:',
+                options: ['درجة الحرارة', 'الطاقة الداخلية', 'الوسط المحيط', 'حدود النظام'],
+                ans: 1
+            }
+        ];
+
+        const examFillData = [
+            { id: 1, text: 'عند تسخين الماء في الكأس، يكتسب المادة _____.', ans: 'كمية من الحرارة' },
+            { id: 2, text: 'تزداد _____ المكونة للماء وبالتالي تزداد طاقة حركتها.', ans: 'سرعة الجسيمات' },
+            { id: 3, text: 'تزداد _____ للماء عند ارتفاع درجة حرارته.', ans: 'الطاقة الداخلية' }
+        ];
+
+        const examReasonData = [
+            { q: 'علل: يعتبر الترمومتر الطبي نظاماً مغلقاً؟', ans: 'لأنه يسمح بتبادل الطاقة (الحرارة) مع الوسط المحيط ولا يسمح بتبادل المادة (مادة الزئبق).' },
+            { q: 'علل: سرعة انتشار العطر في الهواء الساخن أكبر من الهواء البارد؟', ans: 'لأن متوسط طاقة حركة جسيمات الهواء الساخن أكبر من متوسط طاقة حركة جسيمات الهواء البارد وتزداد سرعتها.' },
+            { q: 'علل: تظل كتلة النظام المغلق ثابتة أثناء التسخين؟', ans: 'لعدم انتقال أو تبادل المادة من وإلى الوسط المحيط.' }
+        ];
+
+        function renderExam() {
+            // Render TF
+            const tfContainer = document.getElementById('tfQuestionsContainer');
+            tfContainer.innerHTML = '';
+            examTFData.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = "p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3";
+                item.innerHTML = `
+                    <div class="font-semibold text-slate-800">(${i+1}) ${q.text}</div>
+                    <div class="flex gap-2">
+                        <button onclick="setTFAnswer(${q.id}, true)" id="tfBtn-${q.id}-true" class="px-4 py-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">صح ✓</button>
+                        <button onclick="setTFAnswer(${q.id}, false)" id="tfBtn-${q.id}-false" class="px-4 py-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">خطأ ✗</button>
+                    </div>
+                `;
+                tfContainer.appendChild(item);
+            });
+
+            // Render MC
+            const mcContainer = document.getElementById('mcQuestionsContainer');
+            mcContainer.innerHTML = '';
+            examMCData.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = "p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3";
+                let optsHtml = q.options.map((opt, oIdx) => `
+                    <label class="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-indigo-50 transition">
+                        <input type="radio" name="mc-${q.id}" value="${oIdx}" class="accent-indigo-600">
+                        <span>${opt}</span>
+                    </label>
+                `).join('');
+                item.innerHTML = `
+                    <div class="font-bold text-slate-800">(${i+1}) ${q.q}</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${optsHtml}</div>
+                `;
+                mcContainer.appendChild(item);
+            });
+
+            // Render Fill
+            const fillContainer = document.getElementById('fillQuestionsContainer');
+            fillContainer.innerHTML = '';
+            examFillData.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = "p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3";
+                item.innerHTML = `
+                    <div class="font-semibold text-slate-800">(${i+1}) ${q.text}</div>
+                    <input type="text" id="fillInput-${q.id}" placeholder="اكتب الكلمة هنا..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-full md:w-64 focus:outline-indigo-600">
+                `;
+                fillContainer.appendChild(item);
+            });
+
+            // Render Reasoning
+            const reasonContainer = document.getElementById('reasoningContainer');
+            reasonContainer.innerHTML = '';
+            examReasonData.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = "p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2";
+                item.innerHTML = `
+                    <div class="font-bold text-indigo-900">س${i+1}: ${q.q}</div>
+                    <textarea placeholder="اكتب إجابتك واستنتج النموذج..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:outline-indigo-600"></textarea>
+                    <button onclick="toggleAnswer('ans-${i}')" class="text-xs font-bold text-indigo-600 hover:underline">عرض الإجابة النموذجية لدكتورة منار <i class="fa-solid fa-chevron-down ml-1"></i></button>
+                    <div id="ans-${i}" class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 text-xs font-bold hidden">
+                        💡 الإجابة: ${q.ans}
+                    </div>
+                `;
+                reasonContainer.appendChild(item);
+            });
+        }
+
+        let userTFAnswers = {};
+
+        function setTFAnswer(id, val) {
+            userTFAnswers[id] = val;
+            const tBtn = document.getElementById(`tfBtn-${id}-true`);
+            const fBtn = document.getElementById(`tfBtn-${id}-false`);
+
+            if (val === true) {
+                tBtn.className = "px-4 py-1.5 rounded-xl border text-xs font-bold bg-emerald-600 text-white border-emerald-600";
+                fBtn.className = "px-4 py-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300";
+            } else {
+                fBtn.className = "px-4 py-1.5 rounded-xl border text-xs font-bold bg-rose-600 text-white border-rose-600";
+                tBtn.className = "px-4 py-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300";
+            }
+        }
+
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function showExamPart(partNum) {
+            [1, 2, 3, 4].forEach(p => {
+                document.getElementById(`exam-part-${p}`).classList.add('hidden');
+                document.getElementById(`exPartBtn-${p}`).className = "exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300";
+            });
+            document.getElementById(`exam-part-${partNum}`).classList.remove('hidden');
+            document.getElementById(`exPartBtn-${partNum}`).className = "exam-part-btn font-bold text-xs px-4 py-2 rounded-xl bg-slate-800 text-white";
+        }
+
+        function calculateExamScore() {
+            let score = 0;
+            let total = 10; // 4 TF + 3 MC + 3 Fill
+
+            // Check TF
+            examTFData.forEach(q => {
+                if (userTFAnswers[q.id] === q.ans) score += 1;
+            });
+
+            // Check MC
+            examMCData.forEach(q => {
+                const selected = document.querySelector(`input[name="mc-${q.id}"]:checked`);
+                if (selected && parseInt(selected.value) === q.ans) score += 1;
+            });
+
+            // Check Fill
+            examFillData.forEach(q => {
+                const input = document.getElementById(`fillInput-${q.id}`);
+                if (input && input.value.trim().includes(q.ans)) score += 1;
+            });
+
+            const scaledScore = Math.round((score / total) * 20);
+
+            document.getElementById('finalScoreText').innerText = `${scaledScore} / 20`;
+            document.getElementById('modalScoreVal').innerText = `${scaledScore} / 20`;
+
+            const appreciation = document.getElementById('modalAppreciation');
+            if (scaledScore >= 18) {
+                appreciation.innerText = "ممتاز جداً! حصلت على تقدير امتياز في تطبيق د. منار 🌟";
+                appreciation.className = "text-sm font-bold text-emerald-600";
+            } else if (scaledScore >= 12) {
+                appreciation.innerText = "جيد جداً! أداء طيب ويمكنك مراجعة الأخطاء لتصل للدرجة النهائية 👍";
+                appreciation.className = "text-sm font-bold text-amber-600";
+            } else {
+                appreciation.innerText = "تحتاج إلى إعادة مراجعة الملخص والمحاكاة التفاعلية مرة أخرى! 📚";
+                appreciation.className = "text-sm font-bold text-rose-600";
+            }
+
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        window.onload = function() {
+            loadSim(1);
+            renderSortGame();
+            renderMatchGame();
+            renderExam();
+        };
+    </script>
+</body>
+</html>
